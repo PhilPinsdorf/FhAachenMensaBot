@@ -51,7 +51,7 @@ export async function remove_user(chat_id: number, name: string, blocked: boolea
 
 export async function update_name(chat_id: number, new_name: string): Promise<IUser> {
     try {
-        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { name: new_name }, { new: true });
+        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { name: new_name }, { returnDocument: 'after' });
 
         if (user) {
             console.log(`${new_name}/${chat_id}: Updated Name.`);
@@ -66,7 +66,7 @@ export async function update_name(chat_id: number, new_name: string): Promise<IU
 
 export async function update_canteen(chat_id: number, name: string, new_canteen_id: number): Promise<IUser> {
     try {
-        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { canteen_id: new_canteen_id }, { new: true });
+        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { canteen_id: new_canteen_id }, { returnDocument: 'after' });
 
         if (user) {
             console.log(`${name}/${chat_id}: Updated canteen to ${new_canteen_id}.`);
@@ -81,7 +81,7 @@ export async function update_canteen(chat_id: number, name: string, new_canteen_
 
 export async function update_time(chat_id: number, name: string, new_time: string): Promise<IUser> {
     try {
-        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { time: new_time }, { new: true });
+        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { time: new_time }, { returnDocument: 'after' });
 
         if (user) {
             console.log(`${name}/${chat_id}: Updated time to ${new_time}.`);
@@ -96,7 +96,7 @@ export async function update_time(chat_id: number, name: string, new_time: strin
 
 export async function update_allergens(chat_id: number, name: string): Promise<IUser> {
     try {
-        const user = await User.findOneAndUpdate({ chat_id: chat_id }, [ { "$set": { allergens: { "$not": "$allergens" } } } ], { new: true });
+        const user = await User.findOneAndUpdate({ chat_id: chat_id }, [ { "$set": { allergens: { "$not": "$allergens" } } } ], { returnDocument: 'after', updatePipeline: true });
 
         if (user) {
             console.log(`${name}/${chat_id}: Updated allergens to ${user.allergens}.`);
@@ -111,7 +111,7 @@ export async function update_allergens(chat_id: number, name: string): Promise<I
 
 export async function update_last_received(chat_id: number, date: string): Promise<IUser> {
     try {
-        return await User.findOneAndUpdate({ chat_id: chat_id }, { last_received: date }, { new: true });
+        return await User.findOneAndUpdate({ chat_id: chat_id }, { last_received: date }, { returnDocument: 'after' });
     } catch (err) {
         console.error(`[Database] Error in update_last_received:\n${err}`);
     }

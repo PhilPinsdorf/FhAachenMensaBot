@@ -1,6 +1,6 @@
 {
   "name": "fhaachenmensabot",
-  "version": "2.1.0",
+  "version": "0.0.0-semantic-release",
   "description": "A small Telegram Bot to notify what is currently avalible in the canteen.",
   "main": "index.js",
   "scripts": {
@@ -11,23 +11,19 @@
   "author": "philpinsdorf",
   "license": "MIT",
   "dependencies": {
-    "axios": "^1.7.9",
-    "grammy": "^1.32.0",
-    "jsdom": "^25.0.1",
-    "moment": "^2.29.4",
+    "grammy": "^1.48.0",
+    "jsdom": "^31.0.1",
+    "moment": "^2.31.0",
     "mongo-sanitize": "^1.1.0",
-    "mongoose": "^8.8.4",
-    "node-schedule": "^2.1.0"
+    "mongoose": "^9.13.2",
+    "node-schedule": "^2.1.2"
   },
   "engines": {
-    "node": "^22.12.0"
+    "node": ">=26.0.0"
   },
   "devDependencies": {
-    "@grammyjs/types": "^3.16.0",
-    "@types/jsdom": "^21.1.7",
-    "@types/moment": "^2.11.29",
-    "@types/mongoose": "^5.11.96",
-    "@types/node": "^22.10.1",
-    "typescript": "^5.7.2"
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }

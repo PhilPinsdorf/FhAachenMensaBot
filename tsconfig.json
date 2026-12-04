@@ -1,14 +1,15 @@
 {
   "compilerOptions": {
+    "strict": false,
     "skipLibCheck": true,
     "target": "ESNext",
+    "rootDir": "./src",
     "outDir": "./dist",
-    "downlevelIteration": true,
     "module": "NodeNext",
     "moduleResolution": "nodenext",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
-    "types": [],
+    "types": ["node"],
     "lib": [
         "ESNext"
     ]
