@@ -39,7 +39,7 @@ export function escape_message(message: string): string {
 }
 
 export function random_greeting(): string {
-    const randomIndex = Math.round(Math.random() * (greetings.length + 1));
+    const randomIndex = Math.floor(Math.random() * (greetings.length + 1));
     if (randomIndex !== 0) return greetings[randomIndex - 1];
 
     // Last Moin only possible in theory because the number is floored,
@@ -60,7 +60,7 @@ function build_menu_message(menu: IMenu, canteen_name: string, day_title: string
         message += `\* gibt es in der ${canteen_name}:\*\n\n\n`;
 
         for (let meal of menu.meals) {
-            message += `\*${meal.category}${emoji(meal.category, meal.notes, [])}:\*\n`;
+            message += `\*${meal.category}${emoji(meal.category, meal.notes, "")}:\*\n`;
             message += `${meal.description} für ${meal.price}\n`;
             if (allergens) {
                 message += build_allergens_annotation(meal.notes, true);
@@ -83,6 +83,8 @@ function build_menu_message(menu: IMenu, canteen_name: string, day_title: string
                 message += build_allergens_annotation(menu.vegetables_notes, false);   
             }
         }
+    } else if (menu.failed) {
+        message += ` konnte der Speiseplan der ${canteen_name} leider \*nicht geladen\* werden.`;
     } else {
         message += ` hat die ${canteen_name} \*geschlossen\*.`;
     }
@@ -116,7 +118,7 @@ function getDayTitle(): string {
     return moment().add(1, 'days').format("dddd");
 }
 
-function emoji(category: string, notes: string[], sides: string[]): string {
+function emoji(category: string, notes: string[], sides: string): string {
     if (sides && sides.includes('Pommes Frites')) {
         return ' 🍟🍟🍟';
     }

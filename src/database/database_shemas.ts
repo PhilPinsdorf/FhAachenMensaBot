@@ -35,6 +35,10 @@ const UserShema = new Schema({
       default: false,
       required: true,
     },
+    last_received: {
+      type: String,
+      required: false,
+    },
   });
   
   export const User = model<IUser>('User', UserShema);

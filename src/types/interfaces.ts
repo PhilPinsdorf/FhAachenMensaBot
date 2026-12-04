@@ -1,7 +1,6 @@
 export interface ICanteen { 
     name: string; 
-    identifier: string; 
-    web_suffix: string;
+    website_id: number | null; // "msp_mensa" on the website
     canteen_id: number;
 } 
 
@@ -14,11 +13,12 @@ export interface IMeal {
 
 export interface IMenu {
     meals?: IMeal[];
-    sides?: string[];
+    sides?: string;
     sides_notes?: string[];
-    vegetables?: string[]; 
+    vegetables?: string;
     vegetables_notes?: string[];
     open?: boolean;
+    failed?: boolean;
 }
 
 export interface IUser {
@@ -29,12 +29,9 @@ export interface IUser {
   time: string;
   allergens: boolean;
   admin: boolean;
+  last_received?: string; // YYYY-MM-DD of the last menu requested with /today
 }
 
 export interface ILegend {
-    [key: string]: string;
-}
-
-export interface IParserConfig {
     [key: string]: string;
 }

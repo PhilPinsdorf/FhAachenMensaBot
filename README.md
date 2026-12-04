@@ -33,7 +33,7 @@ Feel free to create pull-requests.
 | /issue | Create new issue in the GitHub repo. | ✅ |
 | /time | Select Time user gets the Message. | ✅ |
 | /owner | Get my personal information. | ❌ |
-| /support | Get my PayPal information. | ❌ |
+| /support_me | Support the development of this Bot on Ko-fi. | ✅ |
 | /once-today | Get the option to once request todays meals for another canteen. | ❌ |
 | /once-tomorrow | Get the option to once request tomorrows meals for another canteen. | ❌ |
 | /once-everyday | Get the option to once request any days meals for another canteen. | ❌ |
@@ -73,7 +73,18 @@ Feel free to create pull-requests.
 > The new meals are loaded at **3:00am**. Any requests before that time will **give you yesterdays meals**.
 
 ## Version
-v2.0.0
+See [Releases](https://github.com/PhilPinsdorf/FhAachenMensaBot/releases). Docker image: `philpin/fhaachenmensabot`.
+
+## Contributing
+Releases are created automatically with [semantic-release](https://semantic-release.gitbook.io/) on every merge to `master`.
+Pull requests are squash merged, so the **PR title** has to follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+| PR title | Release |
+|---|---|
+| `fix: ...` | Patch (2.1.0 → 2.1.1) |
+| `feat: ...` | Minor (2.1.0 → 2.2.0) |
+| `feat!: ...` or `BREAKING CHANGE:` in the body | Major (2.1.0 → 3.0.0) |
+| `chore: ...`, `docs: ...`, `ci: ...`, `refactor: ...` | No release |
 
 ## Author
 [Phil Pinsdorf](https://github.com/PhilPinsdorf)

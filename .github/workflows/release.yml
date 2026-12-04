@@ -1,0 +1,63 @@
+name: Release
+
+# Every push to master is analyzed by semantic-release. If it contains
+# releasable commits (feat, fix, perf, BREAKING CHANGE), a new version is
+# tagged, a GitHub release is created and the Docker image is pushed.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write      # create tags and releases
+  issues: write        # comment on released issues
+  pull-requests: write # comment on released pull requests
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+      - name: Semantic Release
+        run: npx --yes semantic-release@26
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Get released version
+        id: version
+        run: |
+          tag=$(git tag --points-at HEAD --list 'v*' | head -n 1)
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "Released version: ${tag:-none}"
+
+      - name: Login to Docker Hub
+        if: steps.version.outputs.version != ''
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKER_HUB_USERNAME }}
+          password: ${{ secrets.DOCKER_HUB_ACCESS_TOKEN }}
+
+      - name: Build and push to Docker Hub
+        if: steps.version.outputs.version != ''
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            philpin/fhaachenmensabot:${{ steps.version.outputs.version }}
+            philpin/fhaachenmensabot:latest
