@@ -22,7 +22,8 @@ async function run() {
     await start_bot();
     console.log('Telegram Bot started.')
 
-    schedule.scheduleJob('0 3 * * 1-5', async () => { await request_relevant_menus(); parseMessages(); });
+    // Daily, so /today and /tomorrow are also correct on weekends
+    schedule.scheduleJob('0 3 * * *', async () => { await request_relevant_menus(); parseMessages(); });
     console.log('Started Chron Job for updating Message.');
 
     schedule.scheduleJob('*/1 * * * 1-5', () => { check_sheduled_messages() });
