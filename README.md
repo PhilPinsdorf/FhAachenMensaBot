@@ -33,7 +33,7 @@ Feel free to create pull-requests.
 | /issue | Create new issue in the GitHub repo. | ✅ |
 | /time | Select Time user gets the Message. | ✅ |
 | /owner | Get my personal information. | ❌ |
-| /support | Get my PayPal information. | ❌ |
+| /support_me | Support the development of this Bot on Ko-fi. | ✅ |
 | /once-today | Get the option to once request todays meals for another canteen. | ❌ |
 | /once-tomorrow | Get the option to once request tomorrows meals for another canteen. | ❌ |
 | /once-everyday | Get the option to once request any days meals for another canteen. | ❌ |
@@ -73,7 +73,7 @@ Feel free to create pull-requests.
 > The new meals are loaded at **3:00am**. Any requests before that time will **give you yesterdays meals**.
 
 ## Version
-v2.0.0
+v2.1.0
 
 ## Author
 [Phil Pinsdorf](https://github.com/PhilPinsdorf)

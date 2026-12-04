@@ -7,8 +7,8 @@ COPY src ./src
 COPY img ./img
 COPY tsconfig.json ./
 
-RUN npm install
-RUN npm install typescript -g
-RUN tsc
+RUN npm ci
+# Use the TypeScript version pinned in package.json, not the latest global one
+RUN npx tsc
 
 CMD ["npm", "start"]

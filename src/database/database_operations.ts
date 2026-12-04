@@ -109,6 +109,14 @@ export async function update_allergens(chat_id: number, name: string): Promise<I
     }
 }
 
+export async function update_last_received(chat_id: number, date: string): Promise<IUser> {
+    try {
+        return await User.findOneAndUpdate({ chat_id: chat_id }, { last_received: date }, { new: true });
+    } catch (err) {
+        console.error(`[Database] Error in update_last_received:\n${err}`);
+    }
+}
+
 export async function check_users_with_time(time: string): Promise<IUser[]> {
     try {
         const users = await User.find({time: time});

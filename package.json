@@ -1,6 +1,6 @@
 {
   "name": "fhaachenmensabot",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A small Telegram Bot to notify what is currently avalible in the canteen.",
   "main": "index.js",
   "scripts": {
@@ -13,6 +13,7 @@
   "dependencies": {
     "axios": "^1.7.9",
     "grammy": "^1.32.0",
+    "jsdom": "^25.0.1",
     "moment": "^2.29.4",
     "mongo-sanitize": "^1.1.0",
     "mongoose": "^8.8.4",
@@ -27,7 +28,6 @@
     "@types/moment": "^2.11.29",
     "@types/mongoose": "^5.11.96",
     "@types/node": "^22.10.1",
-    "jsdom": "^25.0.1",
     "typescript": "^5.7.2"
   }
 }

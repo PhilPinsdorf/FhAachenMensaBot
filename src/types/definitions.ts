@@ -3,62 +3,52 @@ import { ICanteen } from './interfaces';
 export const all_canteens: ICanteen[] = [
   {
     name: "Mensa Academica",
-    identifier: "academica",
-    web_suffix: "academica-w.html",
+    website_id: 3366,
     canteen_id: 1,
   },
   {
     name: "Mensa Vita",
-    identifier: "vita",
-    web_suffix: "vita-w.html",
+    website_id: 3361,
     canteen_id: 2,
   },
   {
     name: "Mensa Ahorn",
-    identifier: "ahorn",
-    web_suffix: "ahornstrasse-w.html",
+    website_id: 3363,
     canteen_id: 3,
   },
   {
     name: "Mensa Bistro Tempelgraben",
-    identifier: "templergraben",
-    web_suffix: "templergraben-w.html",
+    website_id: 6138,
     canteen_id: 4,
   },
   {
     name: "Mensa Eupener Straße",
-    identifier: "eups",
-    web_suffix: "eupenerstrasse-w.html",
+    website_id: 3362,
     canteen_id: 5,
   },
   {
     name: "Mensa Bayernallee",
-    identifier: "bayernallee",
-    web_suffix: "bayernallee-w.html",
+    website_id: 3365,
     canteen_id: 6,
   },
   {
     name: "Mensa Südpark",
-    identifier: "suedpark",
-    web_suffix: "suedpark-w.html",
+    website_id: 3360,
     canteen_id: 7,
   },
   {
     name: "Mensa Zeltmensa",
-    identifier: "zeltmensa",
-    web_suffix: "forum-w.html",
+    website_id: null, // Not listed on the website anymore
     canteen_id: 8,
   },
   {
     name: "Mensa Jülich",
-    identifier: "juelich",
-    web_suffix: "juelich-w.html",
+    website_id: 3364,
     canteen_id: 9,
   },
   {
-    name: "Mensa Goethe",
-    identifier: "goethe",
-    web_suffix: "goethestrasse-w.html",
+    name: "Mensa KMAC", // Replaced Mensa Goethe
+    website_id: 3359,
     canteen_id: 10,
   },
 ];
@@ -89,6 +79,7 @@ export const replys: { [key: string]: (...args: string[]) => string } = {
   with_allergenes: () => `Du bekommst absofort alle updates \*mit\* Allergie & Inhaltsstoff Angaben.\n\n\*Ich übernehme keine Haftung für die vollständigkeit und die Richtigkeit dieser Daten. Die Daten können falsch oder unvollständig sein.\*`,
   without_allergenes: () => `Du bekommst absofort alle updates \*ohne\* Allergie & Inhaltsstoff Angaben.`,
   code: () => `https://github.com/PhilPinsdorf/FhAachenMensaBot`,
+  support_me: () => `Dir gefällt der Bot? Dann freue ich mich über einen kleinen Kaffee! ☕\n\nhttps://ko-fi.com/philpin\n\nVielen Dank für deine Unterstützung!`,
   issue: () =>  `Report your bug by creating a new Issue here:\nhttps://github.com/PhilPinsdorf/FhAachenMensaBot/issues/new\n\nAlternatively you can write @philpinsdorf on Telegram.`,
   time_no_args: () => `Um deine Zeit der Nachicht zu ändern gebe bitte den Command \*\'/time hh\\:mm\'\* ein. \nHierbei ist die Zeit wievolgt anzugeben: \n08:13, 15:42, 11:18 etc. \n\n\*Bitte bechachte\*, dass die neuen Gerichte um 3:00 morgens eingelesen werden. Anfragen davor führen dazu, dass du das Menü von gestern geschickt bekommst.`,
   time_wrong_format: () => `Die Uhrzeit wurde nicht richtig eingegeben! \nBitte gebe die Uhrzeit wie folgt ein: \n\*\'/time hh:mm\'\*\n\n\*Beispiel:\* '/time 08:45'`,

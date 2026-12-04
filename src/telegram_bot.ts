@@ -2,9 +2,10 @@ import { bot } from ".";
 import { all_canteens, replys } from "./types/definitions"; 
 import sanitize from "mongo-sanitize";
 import { Context, InlineKeyboard, InputFile } from "grammy";
-import { user_exists, add_user, remove_user, update_canteen, update_time, update_allergens } from "./database/database_operations"
+import { user_exists, add_user, remove_user, update_canteen, update_time, update_allergens, update_last_received } from "./database/database_operations"
 import { escape_message } from "./messages/build_messages";
 import { broadcast_message, send_message } from "./messages/send_messages";
+import { todays_menu_date } from "./parse/request_menus";
 
 // Returns a promise, that starts the bot
 export function start_bot(): Promise<void> {
@@ -54,7 +55,10 @@ export function start_bot(): Promise<void> {
                 return;
             }
 
-            await send_message(user, 'today');
+            // Skip the scheduled message, if the user already knows todays meals (#60)
+            if (await send_message(user, 'today')) {
+                await update_last_received(chat_id, todays_menu_date);
+            }
         });
 
 
@@ -143,6 +147,13 @@ export function start_bot(): Promise<void> {
         });
 
 
+        bot.command(['support_me', 'support'], (ctx) => {
+            const { chat_id, name } = get_user_info(ctx);
+            ctx.reply(escape_message(replys.support_me()), { parse_mode: "MarkdownV2" });
+            console.log(`${name}/${chat_id}: Requested Support Link.`);
+        });
+
+
         bot.command('issue', (ctx) => {
             const { chat_id, name } = get_user_info(ctx);
             ctx.reply(replys.issue());
@@ -194,7 +205,17 @@ export function start_bot(): Promise<void> {
             }
 
             const canteen = all_canteens.find(c => c.canteen_id === canteen_id);
-            ctx.editMessageText(escape_message(replys.canteen(canteen.name)), { parse_mode: 'MarkdownV2' });
+            await ctx.answerCallbackQuery();
+
+            // Fails e.g. if the message is too old or the same canteen was selected twice (#77)
+            await ctx.editMessageText(escape_message(replys.canteen(canteen.name)), { parse_mode: 'MarkdownV2' })
+                .catch(err => console.warn(`${name}/${chat_id}: Could not edit canteen message. ${err}`));
+        });
+
+
+        // Never let a single failing update crash the whole bot (#77)
+        bot.catch((err) => {
+            console.error(`[Bot] Error while handling update ${err.ctx.update.update_id}: ${err.error}`);
         });
 
 
@@ -214,6 +235,7 @@ export async function suggest_commands(): Promise<void> {
         { command: "share", description: "Get a QR-Code for sharing the Bot." },
         { command: "code", description: "Get Link to GitHub repo." },
         { command: "issue", description: "Create new issue in the GitHub repo." },
+        { command: "support_me", description: "Support the development of this Bot on Ko-fi." },
         { command: "stop", description: "Unsubscribe from daily canteen updates." },
     ]);
 }
