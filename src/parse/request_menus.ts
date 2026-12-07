@@ -5,7 +5,10 @@ import { parse_menu } from './parse_menus';
 
 const MENU_URL = 'https://www.studierendenwerk-aachen.de/essen/';
 const REQUEST_TIMEOUT_MS = 10_000;
-const RETRY_DELAYS_MS = [2_000, 8_000]; // Pauses between the attempts of one request
+// The website answers with HTTP 404 if it gets too many requests in a short time,
+// so the requests are spread out. All 18 requests take about 3 minutes.
+const REQUEST_INTERVAL_MS = 10_000;
+const USER_AGENT = 'FhAachenMensaBot (+https://github.com/PhilPinsdorf/FhAachenMensaBot)';
 
 type Menus = { [canteen_id: string]: IMenu };
 
@@ -20,9 +23,14 @@ const menu_cache: { [date: string]: Menus } = {};
 
 // Prevents the retry job from running while all menus are refreshed
 let refreshing = false;
+let last_request = 0;
+// Set when a request failed: further requests are skipped until the next run, so
+// a rate limited website is not hit again right away. The retry job loads them later.
+let backing_off = false;
 
 export async function request_relevant_menus(): Promise<void> {
     refreshing = true;
+    backing_off = false;
 
     try {
         const today = moment().format("YYYY-MM-DD");
@@ -45,18 +53,26 @@ export async function request_relevant_menus(): Promise<void> {
 export async function retry_failed_menus(): Promise<boolean> {
     if (refreshing || !todays_menus || !tomorrows_menus) return false;
 
+    refreshing = true;
+    backing_off = false;
+    try {
+        const today_changed = await retry_failed(todays_menus, todays_menu_date);
+        const tomorrow_changed = await retry_failed(tomorrows_menus, tomorrows_menu_date);
+        return today_changed || tomorrow_changed;
+    } finally {
+        refreshing = false;
+    }
+}
+
+async function retry_failed(menus: Menus, date: string): Promise<boolean> {
     let changed = false;
-    const days: [Menus, string][] = [[todays_menus, todays_menu_date], [tomorrows_menus, tomorrows_menu_date]];
+    for (const canteen of all_canteens) {
+        if (!menus[canteen.canteen_id]?.failed) continue;
 
-    for (const [menus, date] of days) {
-        for (const canteen of all_canteens) {
-            if (!menus[canteen.canteen_id]?.failed) continue;
-
-            const menu = await load_menu(canteen, date);
-            if (!menu.failed) {
-                menus[canteen.canteen_id] = menu;
-                changed = true;
-            }
+        const menu = await load_menu(canteen, date);
+        if (!menu.failed) {
+            menus[canteen.canteen_id] = menu;
+            changed = true;
         }
     }
 
@@ -78,11 +94,14 @@ async function load_menu(canteen: ICanteen, date: string): Promise<IMenu> {
     const log_prefix = `[${date}] ${canteen.name}/${canteen.canteen_id}`;
 
     try {
-        const menu = await with_retries(() => request_menu(canteen, date), log_prefix);
+        if (backing_off && canteen.website_id !== null) throw new Error('Skipped after a previous request failed');
+
+        const menu = await request_menu(canteen, date);
         if (menu.open) (menu_cache[date] ??= {})[canteen.canteen_id] = menu;
         console.log(`${log_prefix}: ${menu.open ? 'Parsed' : 'Closed'}.`);
         return menu;
     } catch (err) {
+        if (canteen.website_id !== null) backing_off = true;
         const cached = menu_cache[date]?.[canteen.canteen_id];
         if (cached) {
             console.error(`${log_prefix}: Failed to load menu, using the one loaded earlier. ${describe_error(err)}`);
@@ -97,26 +116,17 @@ async function load_menu(canteen: ICanteen, date: string): Promise<IMenu> {
 async function request_menu(canteen: ICanteen, date: string): Promise<IMenu> {
     if (canteen.website_id === null) return { open: false };
 
+    const wait = last_request + REQUEST_INTERVAL_MS - Date.now();
+    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+    last_request = Date.now();
+
     const response = await fetch(
         `${MENU_URL}?msp_mensa=${canteen.website_id}&msp_day=${date}`,
-        { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) },
+        { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS), headers: { 'User-Agent': USER_AGENT } },
     );
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     return parse_menu(await response.text(), canteen.website_id, date);
-}
-
-async function with_retries<T>(request: () => Promise<T>, log_prefix: string): Promise<T> {
-    for (let attempt = 0; ; attempt++) {
-        try {
-            return await request();
-        } catch (err) {
-            if (attempt >= RETRY_DELAYS_MS.length) throw err;
-
-            console.warn(`${log_prefix}: Attempt ${attempt + 1} failed, retrying. ${describe_error(err)}`);
-            await new Promise(resolve => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
-        }
-    }
 }
 
 // fetch() only says "fetch failed", the actual reason (e.g. ECONNRESET) is in err.cause

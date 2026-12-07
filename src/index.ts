@@ -26,7 +26,7 @@ async function run() {
     schedule.scheduleJob('0 3 * * *', async () => { await request_relevant_menus(); parseMessages(); });
     console.log('Started Chron Job for updating Message.');
 
-    // If the website was not reachable, try again until it works
+    // If the website was not reachable or rate limited us, try again until it works
     schedule.scheduleJob('*/15 * * * *', async () => { if (await retry_failed_menus()) parseMessages(); });
     console.log('Started Chron Job for retrying failed Menus.');
 
