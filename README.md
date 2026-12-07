@@ -31,6 +31,7 @@ Feel free to create pull-requests.
 | /share | Get a QR-Code for sharing the Bot. | ✅ |
 | /code | Get Link to GitHub repo. | ✅ |
 | /issue | Create new issue in the GitHub repo. | ✅ |
+| /version | Show the current version of the Bot. | ✅ |
 | /time | Select Time user gets the Message. | ✅ |
 | /owner | Get my personal information. | ❌ |
 | /support_me | Support the development of this Bot on Ko-fi. | ✅ |

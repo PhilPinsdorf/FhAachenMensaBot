@@ -5,6 +5,7 @@ import { start_bot, suggest_commands } from './telegram_bot';
 import { parseMessages } from './messages/build_messages';
 import { request_relevant_menus } from './parse/request_menus';
 import { check_sheduled_messages } from "./messages/send_messages";
+import { version } from "./version";
 
 export const bot = new Bot(process.env.BOT_SECRET as string);
 const dbUri = process.env.DB_URI as string;
@@ -12,6 +13,8 @@ const dbUri = process.env.DB_URI as string;
 run();
 
 async function run() {
+    console.log(`Starting FhAachenMensaBot ${version}.`);
+
     await connect(dbUri);
     console.log('Connected to Database');
 
