@@ -80,6 +80,8 @@ export const replys: { [key: string]: (...args: string[]) => string } = {
   without_allergenes: () => `Du bekommst absofort alle updates \*ohne\* Allergie & Inhaltsstoff Angaben.`,
   code: () => `https://github.com/PhilPinsdorf/FhAachenMensaBot`,
   support_me: () => `Dir gefällt der Bot? Dann freue ich mich über einen kleinen Kaffee! ☕\n\nhttps://ko-fi.com/philpin\n\nVielen Dank für deine Unterstützung!`,
+  version: (version: string) => `Aktuelle Version: \*${version}\*\n\nWas sich geändert hat:\nhttps://github.com/PhilPinsdorf/FhAachenMensaBot/releases/tag/v${version}`,
+  development_version: () => `Aktuelle Version: \*Entwicklungsversion\*`,
   issue: () =>  `Report your bug by creating a new Issue here:\nhttps://github.com/PhilPinsdorf/FhAachenMensaBot/issues/new\n\nAlternatively you can write @philpinsdorf on Telegram.`,
   time_no_args: () => `Um deine Zeit der Nachicht zu ändern gebe bitte den Command \*\'/time hh\\:mm\'\* ein. \nHierbei ist die Zeit wievolgt anzugeben: \n08:13, 15:42, 11:18 etc. \n\n\*Bitte bechachte\*, dass die neuen Gerichte um 3:00 morgens eingelesen werden. Anfragen davor führen dazu, dass du das Menü von gestern geschickt bekommst.`,
   time_wrong_format: () => `Die Uhrzeit wurde nicht richtig eingegeben! \nBitte gebe die Uhrzeit wie folgt ein: \n\*\'/time hh:mm\'\*\n\n\*Beispiel:\* '/time 08:45'`,

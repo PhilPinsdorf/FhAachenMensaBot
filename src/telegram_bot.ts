@@ -5,6 +5,7 @@ import { Context, InlineKeyboard, InputFile } from "grammy";
 import { user_exists, add_user, remove_user, update_canteen, update_time, update_allergens, update_last_received } from "./database/database_operations"
 import { escape_message, escape_reply_with_name } from "./messages/build_messages";
 import { broadcast_message, send_message } from "./messages/send_messages";
+import { version, is_release } from "./version";
 import { todays_menu_date } from "./parse/request_menus";
 
 // Returns a promise, that starts the bot
@@ -154,6 +155,14 @@ export function start_bot(): Promise<void> {
         });
 
 
+        bot.command('version', (ctx) => {
+            const { chat_id, name } = get_user_info(ctx);
+            const reply = is_release ? replys.version(version) : replys.development_version();
+            ctx.reply(escape_message(reply), { parse_mode: "MarkdownV2" });
+            console.log(`${name}/${chat_id}: Requested Version.`);
+        });
+
+
         bot.command('issue', (ctx) => {
             const { chat_id, name } = get_user_info(ctx);
             ctx.reply(replys.issue());
@@ -235,6 +244,7 @@ export async function suggest_commands(): Promise<void> {
         { command: "share", description: "Get a QR-Code for sharing the Bot." },
         { command: "code", description: "Get Link to GitHub repo." },
         { command: "issue", description: "Create new issue in the GitHub repo." },
+        { command: "version", description: "Show the current version of the Bot." },
         { command: "support_me", description: "Support the development of this Bot on Ko-fi." },
         { command: "stop", description: "Unsubscribe from daily canteen updates." },
     ]);
