@@ -39,6 +39,11 @@ const UserShema = new Schema({
       type: String,
       required: false,
     },
+    failed_deliveries: {
+      type: Number,
+      default: 0,
+      required: false,
+    },
   });
   
   export const User = model<IUser>('User', UserShema);

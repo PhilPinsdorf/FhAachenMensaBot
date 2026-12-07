@@ -30,6 +30,7 @@ export interface IUser {
   allergens: boolean;
   admin: boolean;
   last_received?: string; // YYYY-MM-DD of the last menu requested with /today
+  failed_deliveries?: number; // Messages in a row that could not be delivered
 }
 
 export interface ILegend {

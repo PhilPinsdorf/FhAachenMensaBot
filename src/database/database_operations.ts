@@ -117,6 +117,32 @@ export async function update_last_received(chat_id: number, date: string): Promi
     }
 }
 
+export async function update_chat_id(chat_id: number, name: string, new_chat_id: number): Promise<IUser> {
+    try {
+        const user = await User.findOneAndUpdate({ chat_id: chat_id }, { chat_id: new_chat_id }, { returnDocument: 'after' });
+        if (user) console.log(`${name}/${chat_id}: Updated chat id to ${new_chat_id}.`);
+        return user;
+    } catch (err) {
+        console.error(`[Database] Error in update_chat_id:\n${err}`);
+    }
+}
+
+export async function increment_failed_deliveries(chat_id: number): Promise<IUser> {
+    try {
+        return await User.findOneAndUpdate({ chat_id: chat_id }, { $inc: { failed_deliveries: 1 } }, { returnDocument: 'after' });
+    } catch (err) {
+        console.error(`[Database] Error in increment_failed_deliveries:\n${err}`);
+    }
+}
+
+export async function reset_failed_deliveries(chat_id: number): Promise<IUser> {
+    try {
+        return await User.findOneAndUpdate({ chat_id: chat_id }, { failed_deliveries: 0 }, { returnDocument: 'after' });
+    } catch (err) {
+        console.error(`[Database] Error in reset_failed_deliveries:\n${err}`);
+    }
+}
+
 export async function check_users_with_time(time: string): Promise<IUser[]> {
     try {
         const users = await User.find({time: time});
