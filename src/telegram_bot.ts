@@ -3,7 +3,7 @@ import { all_canteens, replys } from "./types/definitions";
 import sanitize from "mongo-sanitize";
 import { Context, InlineKeyboard, InputFile } from "grammy";
 import { user_exists, add_user, remove_user, update_canteen, update_time, update_allergens, update_last_received } from "./database/database_operations"
-import { escape_message } from "./messages/build_messages";
+import { escape_message, escape_reply_with_name } from "./messages/build_messages";
 import { broadcast_message, send_message } from "./messages/send_messages";
 import { todays_menu_date } from "./parse/request_menus";
 
@@ -19,7 +19,7 @@ export function start_bot(): Promise<void> {
             
             if(user) {
                 ctx.reply(
-                    escape_message(replys.start(name)),
+                    escape_reply_with_name(replys.start, name),
                     { parse_mode: "MarkdownV2" }
                 );
                 return;
@@ -35,7 +35,7 @@ export function start_bot(): Promise<void> {
 
             if(user) {
                 ctx.reply(
-                    escape_message(replys.stop(name)),
+                    escape_reply_with_name(replys.stop, name),
                     { parse_mode: "MarkdownV2" }
                 );
                 return; 

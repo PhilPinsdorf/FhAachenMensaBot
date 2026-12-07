@@ -33,9 +33,20 @@ export function parseMessages() {
     }
 }
 
-// Escape all special characters
+// Escape all MarkdownV2 special characters, except * which is used for bold text
 export function escape_message(message: string): string {
-    return message.replace(/[.\-_+!?^${}()|[\]\\]/g, '\\$&');
+    return message.replace(/[.\-_+!?^${}()|[\]\\~`>#=]/g, '\\$&');
+}
+
+// Escape user names completely, they must not format the message (#113)
+export function escape_name(name: string): string {
+    return escape_message(name).replace(/\*/g, '\\*');
+}
+
+// Escapes a reply that contains the users name
+export function escape_reply_with_name(reply: (name: string) => string, name: string): string {
+    const placeholder = '\u0000';
+    return escape_message(reply(placeholder)).replaceAll(placeholder, escape_name(name));
 }
 
 export function random_greeting(): string {
