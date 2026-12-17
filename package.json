@@ -12,10 +12,10 @@
   "license": "MIT",
   "dependencies": {
     "grammy": "^1.48.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "moment": "^2.31.0",
     "mongo-sanitize": "^1.1.0",
-    "mongoose": "^9.13.2",
+    "mongoose": "^9.13.4",
     "node-schedule": "^2.1.2"
   },
   "engines": {
