@@ -15,7 +15,7 @@
     "jsdom": "^31.0.1",
     "moment": "^2.31.0",
     "mongo-sanitize": "^1.1.0",
-    "mongoose": "^9.13.2",
+    "mongoose": "^9.13.5",
     "node-schedule": "^2.1.2"
   },
   "engines": {
